@@ -362,13 +362,11 @@ namespace EczaneOtomasyonu
                                 {
                                     string ad =
                                         reader["FullName"].ToString();
+                                    this.Hide();
 
-                                    MessageBox.Show(
-                                        "Hoş geldiniz, " + ad + "!",
-                                        "Giriş Başarılı",
-                                        MessageBoxButtons.OK,
-                                        MessageBoxIcon.Information
-                                    );
+                                    FrmAnaSayfa anaSayfa = new FrmAnaSayfa();
+                                    anaSayfa.FormClosed += (s, args) => this.Close();
+                                    anaSayfa.Show();
                                 }
                                 else
                                 {
