@@ -102,12 +102,11 @@ namespace EczaneOtomasyonu
             MenuButonu(solMenu, "▣", "İlaç Yönetimi", 205,
                 false, IlacYonetiminiAc);
 
-
             MenuButonu(solMenu, "▤", "Stok Takibi", 265,
                 false, StokTakibiniAc);
 
             MenuButonu(solMenu, "↗", "Satış İşlemleri", 325,
-                false, () => BosSayfaGoster("Satış İşlemleri"));
+                false, SatisIslemleriniAc);
 
             MenuButonu(solMenu, "♧", "Tedarikçiler", 385,
                 false, () => BosSayfaGoster("Tedarikçiler"));
@@ -300,9 +299,16 @@ namespace EczaneOtomasyonu
             SayfaGoster(new FrmIlacYonetimi());
         }
 
+        // STOK TAKİBİNİ AÇ
         private void StokTakibiniAc()
         {
             SayfaGoster(new FrmStokTakibi());
+        }
+
+        // SATIŞ İŞLEMLERİNİ AÇ
+        private void SatisIslemleriniAc()
+        {
+            SayfaGoster(new FrmSatis());
         }
 
         // SAĞ İÇERİK ALANINDA FORM GÖSTER
@@ -316,6 +322,9 @@ namespace EczaneOtomasyonu
             }
 
             icerik.Controls.Clear();
+
+            // Alt form kendi kaydırmasını yönetecek.
+            icerik.AutoScroll = false;
 
             aktifSayfa = sayfa;
             aktifSayfa.TopLevel = false;
@@ -339,6 +348,10 @@ namespace EczaneOtomasyonu
             }
 
             icerik.Controls.Clear();
+
+            // Ana sayfanın kaydırmasını tekrar aç.
+            icerik.AutoScroll = true;
+
             icerik.Controls.Add(anaSayfaPanel);
 
             anaSayfaPanel.Visible = true;
@@ -356,12 +369,15 @@ namespace EczaneOtomasyonu
             }
 
             icerik.Controls.Clear();
+            icerik.AutoScroll = false;
 
             Panel panel = new Panel();
             panel.Dock = DockStyle.Fill;
             panel.BackColor = arkaPlan;
 
-            Label baslikLabel = Etiket(baslik, 25, yazi, true);
+            Label baslikLabel = Etiket(
+                baslik, 25, yazi, true);
+
             baslikLabel.Location = new Point(30, 30);
             panel.Controls.Add(baslikLabel);
 

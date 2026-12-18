@@ -83,6 +83,12 @@
     <Compile Include="FrmIlacYonetimi.Designer.cs">
       <DependentUpon>FrmIlacYonetimi.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmSatis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmSatis.Designer.cs">
+      <DependentUpon>FrmSatis.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmStokTakibi.cs">
       <SubType>Form</SubType>
     </Compile>
