@@ -128,6 +128,20 @@ namespace EczaneOtomasyonu.Database
                         REFERENCES Medicines(Id)
                 );
 
+                CREATE TABLE IF NOT EXISTS StockMovements (
+                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                     MedicineId INTEGER NOT NULL,
+                     MovementType TEXT NOT NULL,
+                     Quantity INTEGER NOT NULL,
+                     PreviousStock INTEGER NOT NULL,
+                     NewStock INTEGER NOT NULL,
+                     MovementDate TEXT NOT NULL,
+                     Description TEXT,
+                     FOREIGN KEY (MedicineId)
+                         REFERENCES Medicines(Id)
+                );
+                
+
                 CREATE INDEX IF NOT EXISTS IX_Medicines_Name
                 ON Medicines(Name);
 

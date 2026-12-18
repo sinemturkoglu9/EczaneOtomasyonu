@@ -102,8 +102,9 @@ namespace EczaneOtomasyonu
             MenuButonu(solMenu, "▣", "İlaç Yönetimi", 205,
                 false, IlacYonetiminiAc);
 
+
             MenuButonu(solMenu, "▤", "Stok Takibi", 265,
-                false, () => BosSayfaGoster("Stok Takibi"));
+                false, StokTakibiniAc);
 
             MenuButonu(solMenu, "↗", "Satış İşlemleri", 325,
                 false, () => BosSayfaGoster("Satış İşlemleri"));
@@ -297,6 +298,11 @@ namespace EczaneOtomasyonu
         private void IlacYonetiminiAc()
         {
             SayfaGoster(new FrmIlacYonetimi());
+        }
+
+        private void StokTakibiniAc()
+        {
+            SayfaGoster(new FrmStokTakibi());
         }
 
         // SAĞ İÇERİK ALANINDA FORM GÖSTER
