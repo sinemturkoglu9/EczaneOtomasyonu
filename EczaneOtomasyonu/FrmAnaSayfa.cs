@@ -109,7 +109,7 @@ namespace EczaneOtomasyonu
                 false, SatisIslemleriniAc);
 
             MenuButonu(solMenu, "♧", "Tedarikçiler", 385,
-                false, () => BosSayfaGoster("Tedarikçiler"));
+                false, TedarikcileriAc);
 
             MenuButonu(solMenu, "▦", "Raporlar", 445,
                 false, () => BosSayfaGoster("Raporlar"));
@@ -293,22 +293,28 @@ namespace EczaneOtomasyonu
                 700, anaSayfaPanel.ClientSize.Width - 60);
         }
 
-        // İLAÇ YÖNETİMİNİ AÇ
+        // İLAÇ YÖNETİMİ
         private void IlacYonetiminiAc()
         {
             SayfaGoster(new FrmIlacYonetimi());
         }
 
-        // STOK TAKİBİNİ AÇ
+        // STOK TAKİBİ
         private void StokTakibiniAc()
         {
             SayfaGoster(new FrmStokTakibi());
         }
 
-        // SATIŞ İŞLEMLERİNİ AÇ
+        // SATIŞ İŞLEMLERİ
         private void SatisIslemleriniAc()
         {
             SayfaGoster(new FrmSatis());
+        }
+
+        // TEDARİKÇİLER
+        private void TedarikcileriAc()
+        {
+            SayfaGoster(new FrmTedarikciler());
         }
 
         // SAĞ İÇERİK ALANINDA FORM GÖSTER
@@ -322,9 +328,6 @@ namespace EczaneOtomasyonu
             }
 
             icerik.Controls.Clear();
-
-            // Alt form kendi kaydırmasını yönetecek.
-            icerik.AutoScroll = false;
 
             aktifSayfa = sayfa;
             aktifSayfa.TopLevel = false;
@@ -348,10 +351,6 @@ namespace EczaneOtomasyonu
             }
 
             icerik.Controls.Clear();
-
-            // Ana sayfanın kaydırmasını tekrar aç.
-            icerik.AutoScroll = true;
-
             icerik.Controls.Add(anaSayfaPanel);
 
             anaSayfaPanel.Visible = true;
@@ -369,15 +368,12 @@ namespace EczaneOtomasyonu
             }
 
             icerik.Controls.Clear();
-            icerik.AutoScroll = false;
 
             Panel panel = new Panel();
             panel.Dock = DockStyle.Fill;
             panel.BackColor = arkaPlan;
 
-            Label baslikLabel = Etiket(
-                baslik, 25, yazi, true);
-
+            Label baslikLabel = Etiket(baslik, 25, yazi, true);
             baslikLabel.Location = new Point(30, 30);
             panel.Controls.Add(baslikLabel);
 
@@ -428,19 +424,16 @@ namespace EczaneOtomasyonu
 
             Action tiklamaIslemi = () =>
             {
-                // Önceki seçili menüyü normal renge döndür
                 if (seciliMenuSatiri != null)
                 {
                     seciliMenuSatiri.BackColor = lacivert;
                     seciliMenuSatiri.Invalidate();
                 }
 
-                // Yeni seçili menüyü mor yap
                 seciliMenuSatiri = menuSatiri;
                 menuSatiri.BackColor = mor;
                 menuSatiri.Invalidate();
 
-                // İlgili sayfayı aç
                 if (tiklama != null)
                     tiklama();
             };

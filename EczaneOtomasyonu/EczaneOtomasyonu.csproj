@@ -92,6 +92,12 @@
     <Compile Include="FrmStokTakibi.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmTedarikciler.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmTedarikciler.Designer.cs">
+      <DependentUpon>FrmTedarikciler.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RoundedPanel.cs">
