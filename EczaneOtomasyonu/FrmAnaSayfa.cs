@@ -112,10 +112,14 @@ namespace EczaneOtomasyonu
                 false, TedarikcileriAc);
 
             MenuButonu(solMenu, "▦", "Raporlar", 445,
-                false, () => BosSayfaGoster("Raporlar"));
+                false, RaporlariAc);
 
-            MenuButonu(solMenu, "✚", "İlaç Etkileşimi", 505,
-                false, () => BosSayfaGoster("İlaç Etkileşimi"));
+            MenuButonu(solMenu, "✚", "İlaç Sorgulama", 505,
+                false, IlacSorgulamayiAc);
+
+            // YENİ İLAÇ ETKİLEŞİMİ MENÜSÜ
+            MenuButonu(solMenu, "⚕", "İlaç Etkileşimi", 565,
+                false, IlacEtkilesiminiAc);
 
             // ÇIKIŞ BUTONU
             SimpleButton cikis = new SimpleButton();
@@ -299,6 +303,18 @@ namespace EczaneOtomasyonu
             SayfaGoster(new FrmIlacYonetimi());
         }
 
+        // İLAÇ SORGULAMA
+        private void IlacSorgulamayiAc()
+        {
+            SayfaGoster(new FrmIlacSorgulama());
+        }
+
+        // İLAÇ ETKİLEŞİMİ
+        private void IlacEtkilesiminiAc()
+        {
+            SayfaGoster(new FrmIlacEtkilesimi());
+        }
+
         // STOK TAKİBİ
         private void StokTakibiniAc()
         {
@@ -315,6 +331,12 @@ namespace EczaneOtomasyonu
         private void TedarikcileriAc()
         {
             SayfaGoster(new FrmTedarikciler());
+        }
+
+        // RAPORLAR
+        private void RaporlariAc()
+        {
+            SayfaGoster(new FrmRaporlar());
         }
 
         // SAĞ İÇERİK ALANINDA FORM GÖSTER
